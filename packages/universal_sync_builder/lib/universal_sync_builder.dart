@@ -189,8 +189,18 @@ final class _Entity {
   ) {
     final constant = annotation.computeConstantValue();
     final tableName = table.name!;
-    final rowClass = _stringFieldFrom(constant, 'dataClassName') ?? _dataClassName(tableName);
-    final companionClass = _stringFieldFrom(constant, 'companionName') ?? '${tableName}Companion';
+    // Drift's own `@DataClassName` wins: the generator emits code against the
+    // physical row/companion classes, so any override must be honoured.
+    final driftDataClass = _annotation(table, 'DataClassName', 'package:drift/')
+        ?.computeConstantValue();
+    final rowClass =
+        driftDataClass?.getField('name')?.toStringValue() ??
+        _stringFieldFrom(constant, 'dataClassName') ??
+        _dataClassName(tableName);
+    final companionClass =
+        driftDataClass?.getField('companion')?.toStringValue() ??
+        _stringFieldFrom(constant, 'companionName') ??
+        '${tableName}Companion';
 
     final getters = <String, GetterElement>{
       for (final getter in table.getters)

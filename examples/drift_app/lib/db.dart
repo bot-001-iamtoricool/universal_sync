@@ -31,8 +31,20 @@ class Notes extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Drift's own `@DataClassName` must win over the generator's pluralizer:
+/// `Activities` would otherwise become `Activitie`.
+@DataClassName('Activity', companion: 'ActivityCompanion')
+@Syncable(key: #id)
+class Activities extends Table {
+  TextColumn get id => text()();
+  TextColumn get label => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @SyncDatabase()
-@DriftDatabase(tables: [Tasks, Notes])
+@DriftDatabase(tables: [Tasks, Notes, Activities])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 

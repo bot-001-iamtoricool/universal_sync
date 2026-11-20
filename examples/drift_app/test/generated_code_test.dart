@@ -14,5 +14,7 @@ void main() {
     expect(source, contains('SyncTable<Tasks, Task, String> get tasks'));
     expect(source, contains('List<SyncEntityBase> get syncEntities'));
     expect(source, contains('Future<UniversalSync<AppDatabase>> openSync('));
+    // Drift's own naming annotations must be honoured, not re-pluralized.
+    expect(source, contains('SyncEntity<Activities, Activity, String>'));
   });
 }

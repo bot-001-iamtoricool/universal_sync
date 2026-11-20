@@ -67,8 +67,11 @@ void main() {
     addTearDown(db.close);
 
     final entities = db.syncEntities;
-    expect(entities, hasLength(2));
-    expect(entities.map((e) => e.ref.table), containsAll(['tasks', 'notes']));
+    expect(entities, hasLength(3));
+    expect(
+      entities.map((e) => e.ref.table),
+      containsAll(['tasks', 'notes', 'activities']),
+    );
     final tasks = entities.firstWhere((e) => e.ref.table == 'tasks');
     expect(tasks.ref.primaryKey, ['id']);
     expect(tasks.ref.updatedAtColumn, 'updated_at');
