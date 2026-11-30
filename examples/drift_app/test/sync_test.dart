@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 import 'package:universal_sync/testing.dart';
 
 import 'package:universal_sync_example/db.dart';
-import 'package:universal_sync_example/db.sync.dart';
+import 'package:universal_sync_example/db.usync.dart';
 
 void main() {
   test('generated registry and extension sync without hand-written entities', () async {

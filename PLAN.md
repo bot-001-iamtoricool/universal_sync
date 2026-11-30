@@ -108,7 +108,7 @@ universal_sync/                      ← workspace root (not published)
     drift_app/                       integration fixture: annotations → generated → sync
       lib/db.dart                    @Syncable / @SyncDatabase
       lib/db.g.dart                  drift output
-      lib/db.sync.dart               generator output (golden-tested)
+      lib/db.usync.dart              generator output (golden-tested)
       test/
 ```
 

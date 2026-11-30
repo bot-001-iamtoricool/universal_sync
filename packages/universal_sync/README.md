@@ -77,7 +77,7 @@ Run the generator:
 dart run build_runner build
 ```
 
-It writes `lib/<your_db>.sync.dart` with a typed descriptor per `@Syncable`
+It writes `lib/<your_db>.usync.dart` with a typed descriptor per `@Syncable`
 table, `db.syncEntities`, `sync.tasks` extension getters and an `openSync(...)`
 convenience function. No hand-written entity code is required: the generated
 descriptors use Drift's own `toJson`/`fromJson` and resolve SQL column names
@@ -86,7 +86,7 @@ from the table info at runtime, so renamed columns keep working.
 ### 2. Open the engine
 
 ```dart
-import 'db.sync.dart';
+import 'db.usync.dart';
 
 final sync = await openSync(
   db,

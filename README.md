@@ -36,13 +36,13 @@ dart test                    # run inside a package, e.g.:
 ./tool/verify_builder_failures.sh
 ```
 
-Generated files (`*.g.dart`, `*.sync.dart`) are excluded from the format gate:
+Generated files (`*.g.dart`, `*.usync.dart`) are excluded from the format gate:
 
 ```bash
 find packages examples \
   -path '*/.dart_tool' -prune -o \
   -path '*/build' -prune -o \
-  -name '*.dart' ! -name '*.g.dart' ! -name '*.sync.dart' -print0 \
+  -name '*.dart' ! -name '*.g.dart' ! -name '*.usync.dart' -print0 \
   | xargs -0 dart format --output=none --set-exit-if-changed
 ```
 

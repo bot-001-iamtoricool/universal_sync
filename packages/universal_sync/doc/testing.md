@@ -45,7 +45,7 @@ pages, and recovery of an expired lease by a new engine.
 
 Deliberately excluded from the metric or left untested:
 
-- generated Drift code (`*.g.dart`) and generated adapters (`*.sync.dart`);
+- generated Drift code (`*.g.dart`) and generated adapters (`*.usync.dart`);
 - random jitter distribution (bounded-range test only);
 - the web-specific integer path in the key hash (same code path on the VM,
   covered by known vectors);

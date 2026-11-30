@@ -3,7 +3,7 @@
 `build_runner` generator for [`universal_sync`](../universal_sync).
 
 It reads `@SyncDatabase` / `@Syncable` annotations and emits a standalone
-`.sync.dart` library next to your database file.
+`.usync.dart` library next to your database file.
 
 ## Usage
 
@@ -26,7 +26,7 @@ class AppDatabase extends _$AppDatabase { ... }
 dart run build_runner build
 ```
 
-The generated file (`lib/db.sync.dart` for `lib/db.dart`) contains:
+The generated file (`lib/db.usync.dart` for `lib/db.dart`) contains:
 
 - `tasksSyncEntity(AppDatabase db)` — a fully typed `SyncEntity`.
 - `extension AppDatabaseSync` — `List<SyncEntityBase> get syncEntities`.
@@ -37,7 +37,7 @@ The generated file (`lib/db.sync.dart` for `lib/db.dart`) contains:
 
 Only hand-written libraries under `lib/` are scanned. The builder's
 `generate_for` defaults exclude generated files (`*.g.dart`, `*.gr.dart`,
-`*.sync.dart`, `*.config.dart`), so Drift, auto_route, injectable and slang
+`*.usync.dart`, `*.config.dart`), so Drift, auto_route, injectable and slang
 output never reaches the analyzer. Part files and other non-library inputs are
 skipped using `resolver.isLibrary`, not file-name guesses.
 

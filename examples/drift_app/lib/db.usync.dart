@@ -32,25 +32,21 @@ SyncEntity<Tasks, Task, String> tasksSyncEntity(AppDatabase db) {
     keyOf: (row) => row.id,
     whereKey: (table, key) => table.id.equals(key),
     encode: (row) => <String, Object?>{
-      for (final entry
-          in row.toJson(serializer: _universalSyncWireSerializer).entries)
+      for (final entry in row.toJson(serializer: _universalSyncWireSerializer).entries)
         dartToWire[entry.key] ?? entry.key: entry.value,
     },
     decode: (json) => Task.fromJson(<String, dynamic>{
-      for (final entry in json.entries)
-        wireToDart[entry.key] ?? entry.key: entry.value,
+      for (final entry in json.entries) wireToDart[entry.key] ?? entry.key: entry.value,
     }, serializer: _universalSyncWireSerializer),
     keyParts: (key) => <Object?>[key],
     keyFromParts: (parts) => parts.first as String,
     keyPartsFromRow: (json) => <Object?>[json[db.tasks.id.name]],
     updatedAtOf: (row) => row.updatedAt,
     updatedAtColumn: db.tasks.updatedAt.name,
-    stampUpdatedAt: (companion, now) =>
-        (companion as TasksCompanion).copyWith(updatedAt: Value(now)),
+    stampUpdatedAt: (companion, now) => (companion as TasksCompanion).copyWith(updatedAt: Value(now)),
     ownerOf: (row) => row.userId,
     ownerColumn: db.tasks.userId.name,
-    stampOwner: (companion, owner) =>
-        (companion as TasksCompanion).copyWith(userId: Value(owner)),
+    stampOwner: (companion, owner) => (companion as TasksCompanion).copyWith(userId: Value(owner)),
     serverManagedColumns: {db.tasks.updatedAt.name},
     expectedColumns: [for (final column in db.tasks.$columns) column.name],
   );
@@ -72,13 +68,11 @@ SyncEntity<Notes, Note, int> notesSyncEntity(AppDatabase db) {
     keyOf: (row) => row.id,
     whereKey: (table, key) => table.id.equals(key),
     encode: (row) => <String, Object?>{
-      for (final entry
-          in row.toJson(serializer: _universalSyncWireSerializer).entries)
+      for (final entry in row.toJson(serializer: _universalSyncWireSerializer).entries)
         dartToWire[entry.key] ?? entry.key: entry.value,
     },
     decode: (json) => Note.fromJson(<String, dynamic>{
-      for (final entry in json.entries)
-        wireToDart[entry.key] ?? entry.key: entry.value,
+      for (final entry in json.entries) wireToDart[entry.key] ?? entry.key: entry.value,
     }, serializer: _universalSyncWireSerializer),
     keyParts: (key) => <Object?>[key],
     keyFromParts: (parts) => parts.first as int,
@@ -87,16 +81,47 @@ SyncEntity<Notes, Note, int> notesSyncEntity(AppDatabase db) {
   );
 }
 
+SyncEntity<Activities, Activity, String> activitiesSyncEntity(AppDatabase db) {
+  final wireToDart = <String, String>{
+    db.activities.id.name: 'id',
+    db.activities.label.name: 'label',
+  };
+  final dartToWire = <String, String>{
+    'id': db.activities.id.name,
+    'label': db.activities.label.name,
+  };
+
+  return SyncEntity<Activities, Activity, String>(
+    table: db.activities,
+    keyColumns: [db.activities.id.name],
+    keyOf: (row) => row.id,
+    whereKey: (table, key) => table.id.equals(key),
+    encode: (row) => <String, Object?>{
+      for (final entry in row.toJson(serializer: _universalSyncWireSerializer).entries)
+        dartToWire[entry.key] ?? entry.key: entry.value,
+    },
+    decode: (json) => Activity.fromJson(<String, dynamic>{
+      for (final entry in json.entries) wireToDart[entry.key] ?? entry.key: entry.value,
+    }, serializer: _universalSyncWireSerializer),
+    keyParts: (key) => <Object?>[key],
+    keyFromParts: (parts) => parts.first as String,
+    keyPartsFromRow: (json) => <Object?>[json[db.activities.id.name]],
+    expectedColumns: [for (final column in db.activities.$columns) column.name],
+  );
+}
+
 extension AppDatabaseSync on AppDatabase {
   List<SyncEntityBase> get syncEntities => <SyncEntityBase>[
     tasksSyncEntity(this),
     notesSyncEntity(this),
+    activitiesSyncEntity(this),
   ];
 }
 
 extension AppDatabaseSyncEngine on UniversalSync<AppDatabase> {
   SyncTable<Tasks, Task, String> get tasks => table(tasksSyncEntity(db));
   SyncTable<Notes, Note, int> get notes => table(notesSyncEntity(db));
+  SyncTable<Activities, Activity, String> get activities => table(activitiesSyncEntity(db));
 }
 
 Future<UniversalSync<AppDatabase>> openSync(

@@ -2,7 +2,7 @@ builders:
   sync_builder:
     import: "package:universal_sync_builder/universal_sync_builder.dart"
     builder_factories: ["syncBuilder"]
-    build_extensions: {".dart": [".sync.dart"]}
+    build_extensions: {".dart": [".usync.dart"]}
     auto_apply: dependents
     build_to: source
     # Input selection belongs here, not in the builder body. Only hand-written
@@ -17,5 +17,5 @@ builders:
         exclude:
           - lib/**.g.dart
           - lib/**.gr.dart
-          - lib/**.sync.dart
+          - lib/**.usync.dart
           - lib/**.config.dart

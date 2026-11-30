@@ -24,7 +24,7 @@ jobs:
           find packages examples tool \
             -path '*/.dart_tool' -prune -o \
             -path '*/build' -prune -o \
-            -name '*.dart' ! -name '*.g.dart' ! -name '*.sync.dart' -print0 \
+            -name '*.dart' ! -name '*.g.dart' ! -name '*.usync.dart' -print0 \
             | xargs -0 dart format --output=none --set-exit-if-changed
 
       - name: Generate example code

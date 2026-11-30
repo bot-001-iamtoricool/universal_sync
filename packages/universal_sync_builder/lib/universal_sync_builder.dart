@@ -16,7 +16,7 @@ final class SyncBuilder implements Builder {
 
   @override
   Map<String, List<String>> get buildExtensions => const {
-    '.dart': ['.sync.dart'],
+    '.dart': ['.usync.dart'],
   };
 
   @override
@@ -50,7 +50,7 @@ final class SyncBuilder implements Builder {
     );
     final formatted = formatter.format(source);
     await buildStep.writeAsString(
-      buildStep.inputId.changeExtension('.sync.dart'),
+      buildStep.inputId.changeExtension('.usync.dart'),
       formatted,
     );
   }
@@ -191,8 +191,7 @@ final class _Entity {
     final tableName = table.name!;
     // Drift's own `@DataClassName` wins: the generator emits code against the
     // physical row/companion classes, so any override must be honoured.
-    final driftDataClass = _annotation(table, 'DataClassName', 'package:drift/')
-        ?.computeConstantValue();
+    final driftDataClass = _annotation(table, 'DataClassName', 'package:drift/')?.computeConstantValue();
     final rowClass =
         driftDataClass?.getField('name')?.toStringValue() ??
         _stringFieldFrom(constant, 'dataClassName') ??

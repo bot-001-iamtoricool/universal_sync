@@ -4,10 +4,10 @@ import 'package:test/test.dart';
 import 'package:universal_sync_builder/universal_sync_builder.dart';
 
 void main() {
-  test('builder declares the .sync.dart output', () {
+  test('builder declares the .usync.dart output', () {
     final builder = syncBuilder(BuilderOptions.empty);
     expect(builder.buildExtensions, {
-      '.dart': ['.sync.dart'],
+      '.dart': ['.usync.dart'],
     });
   });
 
